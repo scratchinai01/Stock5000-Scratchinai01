@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminFeedbackPanel } from './AdminFeedbackPanel';
+import { AdminPlayersPanel } from './AdminPlayersPanel';
 import { X, Loader2, ShieldCheck, Download, LogOut, RefreshCw, Ban, CheckCircle2 } from 'lucide-react';
 
 /**
@@ -43,7 +44,7 @@ export const AdminAccessModal: React.FC<{ isOpen: boolean; onClose: () => void }
   const [days, setDays] = useState(7);
   const [data, setData] = useState<{ logs: Log[]; blocklist: string[]; truncated: boolean } | null>(null);
   const [q, setQ] = useState('');
-  const [section, setSection] = useState<'logs' | 'feedback'>(() => (typeof window !== 'undefined' && window.location.hash === '#feedback' ? 'feedback' : 'logs'));
+  const [section, setSection] = useState<'logs' | 'feedback' | 'players'>(() => (typeof window !== 'undefined' && window.location.hash === '#feedback' ? 'feedback' : 'logs'));
   const [newFb, setNewFb] = useState<number | null>(null);
   const [ev, setEv] = useState<'people' | 'all' | 'login' | 'login_failed' | 'visit'>('people');
 
@@ -186,13 +187,15 @@ export const AdminAccessModal: React.FC<{ isOpen: boolean; onClose: () => void }
           </form>
         ) : (
           <>
-          <div className="px-4 pt-4 grid grid-cols-2 gap-1">
-            {([['logs', '📋 進站紀錄'], ['feedback', `🐞 問題回報${newFb ? `（${newFb} 則新）` : ''}`]] as const).map(([k, l]) => (
+          <div className="px-4 pt-4 grid grid-cols-3 gap-1">
+            {([['logs', '📋 進站紀錄'], ['players', '👥 學員管理'], ['feedback', `🐞 問題回報${newFb ? `（${newFb}）` : ''}`]] as const).map(([k, l]) => (
               <button key={k} type="button" onClick={() => setSection(k)}
                 className={`min-h-[44px] rounded-xl font-black text-[15px] border ${section === k ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}`}>{l}</button>
             ))}
           </div>
-          {section === 'feedback' ? (
+          {section === 'players' ? (
+            <AdminPlayersPanel token={token} onUnauthorized={() => { logout(); setErr('請重新登入'); }} />
+          ) : section === 'feedback' ? (
             <AdminFeedbackPanel token={token} onUnauthorized={() => { logout(); setErr('請重新登入'); }} onCount={setNewFb} />
           ) : (
           <div className="p-4 space-y-4">

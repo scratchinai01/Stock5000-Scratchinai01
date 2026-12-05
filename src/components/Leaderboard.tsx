@@ -225,20 +225,20 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-slate-500 font-semibold">{p.teamName}</span>
+                          <span className="block text-[11px] text-slate-500 font-semibold min-w-[8em]">{p.teamName}</span>
                         </div>
                       </div>
                     </td>
 
                     {/* Strategy Badge */}
                     <td className="py-4 px-4">
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-300">
+                      <span className="inline-block whitespace-nowrap px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-300">
                         {p.strategyBadge || '自主量化對沖'}
                       </span>
                     </td>
 
                     {/* NAV */}
-                    <td className="py-4 px-4 text-right font-mono font-black text-slate-950 text-sm">
+                    <td className="py-4 px-4 text-right font-mono font-black text-slate-950 text-sm whitespace-nowrap">
                       NT$ {Math.round(p.calculatedNAV || 50000000).toLocaleString()}
                     </td>
 
